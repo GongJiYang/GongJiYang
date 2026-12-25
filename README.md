@@ -22,6 +22,17 @@
 ### ✍️ 最近文章
 
 <!-- posts starts -->
+
+[20261214](https://gongjiyang.github.io/2026/12/14/20261214.html)<br><sub>2026-12-14</sub>
+
+[工作](https://gongjiyang.github.io/2026/12/12/gong-zuo.html)<br><sub>2026-12-12</sub>
+
+[关于如何学习GO](https://gongjiyang.github.io/2026/12/12/learn-go.html)<br><sub>2026-12-12</sub>
+
+[关于如何学习大模型](https://gongjiyang.github.io/2026/12/11/guan-yu-ru-he-xue-xi-da-mo-xing.html)<br><sub>2026-12-11</sub>
+
+[AI建模随想](https://gongjiyang.github.io/2026/10/21/ren-ti-yu-chang-jing-zhong-jian-duo-zheng-ju-yue-shu-yu-lian.html)<br><sub>2026-10-21</sub>
+
 <!-- posts ends -->
 
 [更多文章 →](https://gongjiyang.github.io)
@@ -32,6 +43,15 @@
 ### 🚀 最近发布
 
 <!-- releases starts -->
+
+[xuegen v0.26.3](https://github.com/GongJiYang/xuegen/releases/tag/v0.26.3)<br><sub>2026-12-16</sub>
+
+[xuegen v0.26.2](https://github.com/GongJiYang/xuegen/releases/tag/v0.26.2)<br><sub>2026-12-16</sub>
+
+[xuegen v0.26.1](https://github.com/GongJiYang/xuegen/releases/tag/v0.26.1)<br><sub>2026-12-15</sub>
+
+[askdown v0.1.0](https://github.com/GongJiYang/askdown/releases/tag/v0.1.0)<br><sub>2026-10-16</sub>
+
 <!-- releases ends -->
 
 </td>
