@@ -21,9 +21,7 @@ query($login: String!, $after: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         name
-        releases(first: 3, orderBy: {field: CREATED_AT, direction: DESC}) {
-          nodes { tagName publishedAt url isDraft }
-        }
+        latestRelease { tagName publishedAt url }
       }
     }
   }
@@ -41,7 +39,7 @@ def fetch(url, data=None, headers=None):
 
 def link(text, url, date):
     text = re.sub(r"([\\\[\]<>*_`])", r"\\\1", " ".join(text.split()))
-    return f"[{text}]({url})<br><sub>{date[:10]}</sub>"
+    return f"- [{text}]({url}) · {date[:10]}"
 
 
 def posts():
@@ -75,9 +73,8 @@ def releases():
             raise SystemExit(result["errors"])
         page = result["data"]["user"]["repositories"]
         for repo in page["nodes"]:
-            for release in repo["releases"]["nodes"]:
-                if release["isDraft"]:
-                    continue
+            release = repo["latestRelease"]
+            if release:
                 name = f"{repo['name']} {release['tagName']}"
                 found.append((release["publishedAt"], name, release["url"]))
         if not page["pageInfo"]["hasNextPage"]:
@@ -92,8 +89,7 @@ def replace_block(source, name, lines):
     pattern = re.compile(f"{re.escape(start)}.*?{re.escape(end)}", re.S)
     if len(pattern.findall(source)) != 1:
         raise SystemExit(f"README.md needs exactly one {name} block")
-    # Blank lines keep each item a separate Markdown paragraph inside <td>.
-    block = "\n\n".join([start, *lines, end])
+    block = "\n".join([start, *lines, end])
     return pattern.sub(lambda _: block, source)
 
 
